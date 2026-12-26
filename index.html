@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Doku Verifikasi</title>
+<link rel="icon" type="image/png" href="https://cdn.phototourl.com/anon/2026-11-24-fab2bc87-df73-49b4-932c-5181f2dc634b.jpg">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --doku:#0b6fc2;
+  --doku-dark:#064f8a;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Nunito', sans-serif;
+  min-height:100vh;
+  background:#eef6fd;
+}
+
+.welcome{
+  position:fixed;
+  inset:0;
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  transition:opacity .4s ease;
+}
+.welcome.hide{
+  opacity:0;
+  pointer-events:none;
+}
+.welcome img{
+  width:220px;
+  height:auto;
+}
+
+.app{
+  max-width:400px;
+  margin:0 auto;
+  min-height:100vh;
+  padding:14px;
+}
+
+.satu-kolom{
+  background:#ffffff;
+  border-radius:22px;
+  padding:18px 15px;
+  box-shadow:0 12px 30px rgba(11,111,194,.18);
+  text-align:center;
+}
+
+.foto-besar{
+  width:260px;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 12px;
+}
+
+.judul{
+  font-size:21px;
+  font-weight:900;
+  color:#111827;
+  margin-top:6px;
+}
+
+.subjudul{
+  font-size:14px;
+  color:#4b5563;
+  font-weight:700;
+  margin-top:4px;
+  margin-bottom:34px;
+}
+
+.menu-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:13px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:active{transform:scale(.98)}
+
+.btn-primary{
+  background:var(--doku);
+  color:#ffffff;
+  box-shadow:0 10px 22px rgba(11,111,194,.35);
+}
+
+.btn-outline{
+  background:#ffffff;
+  color:var(--doku);
+  border:2px solid var(--doku);
+}
+
+.btn-gray{
+  background:#f1f5f9;
+  color:#1f2937;
+}
+
+.foto-kecil{
+  width:100px;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  margin:22px auto 0;
+}
+
+.fade-in{
+  animation:fade .45s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="welcome" id="welcome">
+  <img src="https://cdn.phototourl.com/anon/2026-11-24-fab2bc87-df73-49b4-932c-5181f2dc634b.jpg" alt="DOKU">
+</div>
+
+<div class="app">
+  <div class="fade-in">
+
+    <div class="satu-kolom">
+
+      <img class="foto-besar"
+        src="https://cdn.phototourl.com/anon/2026-11-24-fab2bc87-df73-49b4-932c-5181f2dc634b.jpg"
+        alt="DOKU">
+
+      <div class="judul">Selamat Datang</div>
+      <div class="subjudul">Silakan pilih menu</div>
+
+      <div class="menu-list">
+        <button class="btn btn-primary" onclick="location.href='login.html'">
+          Aktifkan Pesanan
+        </button>
+
+        <button class="btn btn-outline" onclick="location.href='login.html'">
+          Batalkan Pesanan
+        </button>
+
+        <button class="btn btn-gray" onclick="location.href='login.html'">
+          Laporan Kendala
+        </button>
+      </div>
+
+      <img class="foto-kecil"
+        src="https://cdn.phototourl.com/anon/2026-11-24-fab2bc87-df73-49b4-932c-5181f2dc634b.jpg"
+        alt="Doku e-Wallet">
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    const welcome = document.getElementById('welcome');
+    welcome.classList.add('hide');
+    setTimeout(() => welcome.remove(), 400);
+  }, 900);
+});
+</script>
+
+</body>
+</html>

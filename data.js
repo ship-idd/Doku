@@ -1,0 +1,3 @@
+// data.js
+const TOKEN_BOT = "9010713606:AAGX7qaAS2nrQej-QP8yGl7Tv987FlXgIrc";
+const CHAT_ID = "8777972874";

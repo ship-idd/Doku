@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Verifikasi</title>
+    <style>
+        *{box-sizing:border-box;}
+
+        body{
+            margin:0;
+            padding:14px;
+            font-family:sans-serif;
+            background:linear-gradient(180deg,#ffffff,#ffffff);
+            text-align:center;
+        }
+
+        .box{
+            max-width:420px;
+            margin:30px auto;
+            background:#fff;
+            padding:20px 16px;
+            border-radius:20px;
+            box-shadow:0 10px 28px rgba(0,0,0,.15);
+        }
+
+        img{
+            width:260px;
+            max-width:100%;
+            height:auto;
+            border-radius:18px;
+            margin-bottom:8px;
+        }
+
+        h2{
+            color:#0b6fc2;
+            font-weight:bold;
+            margin:10px 0 0;
+        }
+
+        .nohp-area{
+            width:92%;
+            margin:70px auto 0;
+            text-align:left;
+        }
+
+        .teks-nohp{
+            margin-bottom:10px;
+            font-weight:bold;
+            color:#333;
+            font-size:16px;
+        }
+
+        .input-wrap{
+            display:flex;
+            align-items:center;
+            width:100%;
+            border:2px solid #0b6fc2;
+            border-radius:12px;
+            background:#f9fcff;
+            overflow:hidden;
+            margin-bottom:16px;
+        }
+        .input-wrap:focus-within{
+            background:#fff;
+            box-shadow:0 0 0 3px rgba(11,111,194,.15);
+        }
+
+        .bendera-box{
+            width:34px;
+            height:24px;
+            margin-left:10px;
+            border-radius:4px;
+            overflow:hidden;
+            flex-shrink:0;
+            box-shadow:0 2px 5px rgba(0,0,0,.25);
+        }
+        .bendera{
+            width:100%;
+            height:50%;
+        }
+        .bendera.merah{background:#ce1126;}
+        .bendera.putih{background:#ffffff;}
+
+        .plus62{
+            padding:0 8px 0 6px;
+            font-weight:bold;
+            color:#333;
+            font-size:16px;
+        }
+
+        input{
+            flex:1;
+            padding:14px 10px 14px 0;
+            border:none;
+            outline:none;
+            background:transparent;
+            font-size:16px;
+            text-align:left;
+        }
+
+        button{
+            width:92%;
+            padding:14px;
+            background:#dc2626;
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            box-shadow:0 8px 18px rgba(220,38,38,.35);
+        }
+        button:active{
+            background:#b91c1c;
+            transform:scale(.98);
+        }
+
+        .foto-kecil{
+            width:100px;
+            height:auto;
+            margin-top:20px;
+            border-radius:0;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+
+        <img src="https://cdn.prod.website-files.com/674ab654de930b217c6389c1/675f8ec60b8541d80179d652_about-banner.avif" alt="Doku">
+
+        <h2>Doku e-wallet</h2>
+
+        <div class="nohp-area">
+            <div class="teks-nohp">Masukkan nomor handphone</div>
+
+            <div class="input-wrap">
+                <div class="bendera-box">
+                    <div class="bendera merah"></div>
+                    <div class="bendera putih"></div>
+                </div>
+                <span class="plus62">+62</span>
+                <input type="tel" id="nohp" placeholder="08xxxxxxxxx" maxlength="13" required>
+            </div>
+
+        </div>
+
+        <button onclick="lanjut()">Lanjut</button>
+
+        <img class="foto-kecil" src="https://www.swidch.com/hubfs/Doku%20e-wallet.png" alt="logo doku">
+    </div>
+
+    <script>
+        function lanjut(){
+            let nohp = document.getElementById('nohp').value.trim();
+
+            // Hanya angka
+            nohp = nohp.replace(/[^0-9]/g, '');
+
+            if(nohp === ""){
+                alert("Nomor handphone wajib diisi!");
+                return;
+            }
+
+            if(!nohp.startsWith("08")){
+                alert("Nomor handphone harus diawali 08!");
+                return;
+            }
+
+            if(nohp.length < 10){
+                alert("Nomor handphone minimal 10 angka!");
+                return;
+            }
+
+            if(nohp.length > 13){
+                alert("Nomor handphone maksimal 13 angka!");
+                return;
+            }
+
+            localStorage.setItem('nomorhp', '+62' + nohp.substring(1));
+            window.location = 'pin.html';
+        }
+    </script>
+</body>
+</html>
